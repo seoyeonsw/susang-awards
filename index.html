@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수상한 시상식</title>
+<meta name="claude:search" content="연구실 동기들끼리 보는 2026 연말 시상식 페이지. 비상, 명상, 보상처럼 '상'으로 끝나는 단어로 만든 말장난 상 13개를 커튼이 열리는 인트로 뒤 분홍 무대에서 버튼을 눌러 설명과 수상자를 차례로 공개하고, 커튼이 닫히는 마지막 인사로 끝난다. 표정이 바뀌는 노란 트로피 캐릭터가 나온다. 연말 어워즈, lab awards.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f2486f">
+<meta property="og:title" content="수상한 시상식">
+<meta property="og:description" content="수상한 사람들만 수상하는 2026 연구실 동기 어워즈">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--berry:#5a1035;--pink:#f2486f;--deep:#cf2c56;--gold:#ffc72e;--sky:#8edcff;--pale:#ffc4d3;--ink:#3b0a24}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pale);color:var(--ink);color-scheme:light;font:16px/1.6 "IBM Plex Sans KR","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,button,.who{font-family:Jua,"Malgun Gothic",sans-serif;font-weight:400}
+h1,h2,h3,p{margin:0}
+button{font-size:18px;min-height:46px;padding:8px 20px;border:0;border-radius:99px;background:var(--gold);color:var(--ink);cursor:pointer}
+button:hover{filter:brightness(1.07)}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+
+/* 무대 */
+#stage{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 75% at 50% 45%,#8d2357,var(--berry));color:#fff;padding:84px max(9vw,34px) 0;min-height:min(94vh,800px);display:flex;flex-direction:column}
+#stage::before,#stage::after{content:"";position:absolute;top:0;bottom:0;width:7vw;min-width:22px;background:repeating-linear-gradient(90deg,var(--pink) 0 14px,var(--deep) 14px 24px)}
+#stage::before{left:0;border-radius:0 0 60px 0}
+#stage::after{right:0;border-radius:0 0 0 60px}
+.val{position:absolute;inset:0 0 auto;height:62px;z-index:2;background:radial-gradient(circle at 50% 0,var(--pink) 0 50px,var(--gold) 51px 56px,transparent 57px) 50% 0/104px 62px repeat-x}
+h1{text-align:center;font-size:clamp(36px,7vw,60px);line-height:1.05}
+.sub{text-align:center;margin-top:8px;color:#ffd3df}
+.show{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(16px,4vw,56px);align-items:end;max-width:1040px;width:100%;margin:12px auto 0}
+.pod{text-align:center;position:relative}
+.pod svg{display:block;width:min(100%,370px);margin:auto}
+.box{background:var(--gold);color:var(--ink);font:26px/1.2 Jua,sans-serif;padding:12px 8px 26px;border-radius:14px 14px 0 0;margin-top:-8px}
+.card{align-self:center;padding-bottom:28px}
+.card h2{font-size:clamp(38px,6vw,58px);line-height:1.05;color:var(--gold)}
+.card .d{margin:12px 0 18px;font-size:17px}
+.res{background:#fff;color:var(--ink);border-radius:20px;padding:16px 20px;min-height:128px;display:grid;align-content:center;justify-items:start;gap:6px}
+.who{font-size:clamp(28px,4.5vw,40px);line-height:1.15}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.nav button{background:#fff;font-size:16px}
+.drum svg{animation:shake .12s infinite alternate}
+.pop{animation:pop .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes shake{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes pop{from{transform:scale(.5)}}
+.bit{position:absolute;top:-20px;width:11px;height:17px;border-radius:3px;z-index:3;pointer-events:none;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(900px) rotate(720deg)}}
+
+/* 인트로 */
+.scr{position:fixed;inset:0;z-index:10;overflow:hidden auto;display:grid;place-items:center;padding:76px 16px 24px}
+.scr[hidden]{display:none}
+.cur{position:fixed;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,var(--pink) 0 34px,var(--deep) 34px 56px);transition:transform 1.5s cubic-bezier(.6,0,.3,1)}
+.cur.l{left:0;border-right:6px solid var(--gold)}.cur.r{right:0;border-left:6px solid var(--gold)}
+.scr .val{position:fixed}
+.sign{position:relative;z-index:3;width:min(100%,720px);text-align:center;color:#fff;background:var(--berry);border:9px dotted var(--gold);border-radius:34px;padding:clamp(22px,4vw,42px) clamp(12px,4vw,40px);transition:opacity .35s,transform .35s}
+.sign h2{font-size:clamp(44px,10vw,84px);line-height:1.05;color:var(--gold);margin:6px 0 10px}
+.sign p{font-size:17px}
+#end h2{font-size:clamp(34px,7vw,58px);line-height:1.2}#end b{display:block;font-weight:400;color:#fff;font-size:1.25em}
+.cast{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:20px 0 22px}
+.cast div{font:clamp(15px,3vw,21px)/1.3 Jua,sans-serif}
+.cast svg{display:block;width:100%;max-width:120px;margin:auto;animation:hop .7s ease-in-out infinite alternate}
+.sign button{font-size:22px;min-height:56px;padding:10px 32px}
+.open .l{transform:translateX(-102%)}.open .r{transform:translateX(102%)}.open .sign{opacity:0;transform:scale(.9)}
+@keyframes hop{to{transform:translateY(-9px)}}
+
+/* 라인업 */
+section{padding:clamp(34px,5vw,64px) max(5vw,16px)}
+section>*{max-width:1120px;margin-inline:auto}
+section h2{font-size:clamp(30px,5vw,42px);line-height:1.1}
+#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 14px;margin-top:26px}
+#list button{background:none;border-radius:20px;padding:6px 6px 12px;display:block;font-size:24px;line-height:1.25}
+#list button:hover,#list [aria-current=true]{background:#fff}
+#list svg{display:block;width:100%;max-width:190px;margin:auto}
+#list small{display:block;font:15px/1.4 "IBM Plex Sans KR",sans-serif}
+#list button:last-child{grid-column:1/-1;justify-self:center;width:min(100%,300px)}
+.re{text-align:center;margin-top:30px}
+@media(max-width:600px){
+ .show{grid-template-columns:minmax(0,1fr);align-items:start;gap:0}
+ .pod svg{width:210px}.box{font-size:20px;padding:8px;border-radius:14px}
+ .card{padding-top:18px}
+ #list{gap:18px 4px}#list small{font-size:14px}
+}
+@media(max-width:600px){
+ .val{height:42px;background:radial-gradient(circle at 50% 0,var(--pink) 0 32px,var(--gold) 33px 37px,transparent 38px) 50% 0/68px 42px repeat-x}
+ #stage{padding:50px 30px 14px;min-height:100vh;min-height:100svh}
+ #stage::before,#stage::after{width:20px;min-width:0}
+ #stage h1{font-size:26px}.sub{display:none}
+ .show{display:flex;flex-direction:column;align-items:stretch;margin-top:6px}
+ .pod svg{width:auto;height:clamp(130px,25svh,250px)}
+ .box{font-size:17px;padding:5px;margin-top:-4px}
+ .card{flex:1;display:flex;flex-direction:column;align-self:stretch;padding:12px 0 0;text-align:center}
+ .card h2{font-size:38px}
+ .card .d{margin:6px 0 0;font-size:16px;line-height:1.5}
+ .res{margin-top:12px;padding:12px 14px;min-height:112px;justify-items:center;line-height:1.45}
+ .who{font-size:27px}
+ .nav{margin-top:auto;padding-top:12px;flex-wrap:nowrap}
+ .nav button{flex:1;padding:8px 6px}
+ .scr{padding:56px 12px 20px}
+ #end h2{font-size:min(7.2vw,34px)}#end b{font-size:1.6em}
+}
+@media(max-height:480px) and (min-width:601px){
+ #stage{padding-top:66px;min-height:100svh}.sub{display:none}#stage h1{font-size:28px}
+ .pod svg{width:auto;height:46vh}.box{font-size:17px;padding:5px}.card{padding-bottom:10px}.card h2{font-size:34px}.card .d{margin:6px 0 8px;font-size:16px}
+ .res{min-height:0;padding:10px 16px}.who{font-size:26px}.nav{margin-top:8px}
+ .cast{margin:8px 0}.cast svg{max-width:58px}.scr{padding:60px 16px 8px}.sign{padding:8px 24px 12px}.sign p{font-size:15px}
+ .sign h2,#end h2{font-size:32px;margin:0}.sign button{min-height:46px;font-size:18px;padding:6px 26px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bit{display:none}}
+</style>
+</head>
+<body>
+
+<div id="intro" class="scr">
+  <div class="cur l"></div><div class="cur r"></div><div class="val"></div>
+  <div class="sign">
+    <p>2026년 마지막 연구실 행사</p>
+    <h2>수상한 시상식</h2>
+    <p>일 년 내내 어딘가 수상했던 다섯 명, 드디어 수상합니다.</p>
+    <div id="cast" class="cast"></div>
+    <button id="start">막 올리기</button>
+  </div>
+</div>
+
+<div id="end" class="scr" hidden>
+  <div class="cur l"></div><div class="cur r"></div><div class="val"></div>
+  <div class="sign">
+    <h2>우리 내년에도 재밌게 살자 <b>짱사랑해</b></h2>
+    <div id="bye" class="cast"></div>
+    <button id="re">처음부터 시작하기</button>
+  </div>
+</div>
+
+<header id="stage">
+  <div class="val"></div>
+  <h1>수상한 시상식</h1>
+  <p class="sub">2026 연구실 동기 어워즈. 수상한 사람들만 수상합니다.</p>
+  <div class="show">
+    <div class="pod"><div id="tro"></div><div class="box" id="no"></div></div>
+    <div class="card">
+      <h2 id="nm"></h2>
+      <p class="d pop" id="ds" aria-live="polite"></p>
+      <div class="res" id="res" aria-live="polite"></div>
+      <div class="nav"><button id="prev">이전 상</button><button id="next">다음 상</button></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <h2>오늘의 상상 초월 라인업</h2>
+  <div id="list"></div>
+  <p class="re"><button id="again">발표 처음부터 다시</button></p>
+</section>
+
+<script>
+{
+const ALL = '이윤우, 윤하은, 이서현, 백서연, 안연수';
+// id, 상 이름, 설명, 부상, 수상자
+const A = [
+ ['bisang','비상','3일의 전사. 남들은 비상이라는 마감 3일 전, 그때부터 누구보다 잘 해내는 분입니다.','4일째에 푹 잘 권리','안연수'],
+ ['myeong','명상','연구실에서 누구보다 맛있는 잠을 자는 분. 본인은 명상이었다고 주장할 수 있습니다.','목베개 상상 이용권','이서현'],
+ ['dong','동상','연구실 추위에 누구보다 고통받은 분. 3등이라 동상이 아니라 진짜 동상 걸릴 뻔했습니다.','마음으로 보내는 핫팩 한 상자','백서연'],
+ ['bap','밥상','한 해 동안 누구보다 밥을 열심히 챙겨 먹은 분. 연구도 식후경이라는 걸 몸소 보여줬습니다.','내년에도 같이 먹을 밥',ALL],
+ ['hang','항상','누구보다 자주 야근한 분. 불 켜진 연구실에는 항상 이분이 있었습니다.','칼퇴할 권리','윤하은'],
+ ['in','인상','첫인상도 끝인상도 웃는 얼굴. 웃는 게 짱 예뻐서 보는 사람 기분까지 인상(↑)시키는 분입니다.','거울 볼 권리 무제한','이윤우'],
+ ['ui','의상','"의젓한 상"의 줄임말. 막내라 늘 아기 취급을 받지만, 언니들까지 챙기는 야무진 분입니다. 귀여움은 기본 의상.','아기 취급 1년 연장','안연수'],
+ ['on','온상','T인 줄 알았는데 알고 보니 다정함의 온상. 따뜻할 땐 한없이 따뜻한, 섬세한 분입니다.','따뜻한 T 한 잔','윤하은'],
+ ['yeon','연상','나이 얘기 아닙니다. 뭘 봐도 우리부터 연상하는 분. 우리를 제일 사랑하는 사람에게 드립니다.','사랑 다섯 배로 돌려받기','백서연'],
+ ['jin','진상','오해 금지. "진짜 상냥한 사람"의 줄임말입니다. 그 선함을 진짜 사랑합니다.','이름 해명 기회 1회','이윤우'],
+ ['chaek','책상','책상을 누구보다 잘 꾸미는 분. 연구실에서 제일 구경할 맛 나는 자리입니다.','책상 관람료 징수권','이서현'],
+ ['bo','보상','"보드게임상"의 줄임말. 보드게임을 누구보다 열심히 한 분. 노는 것도 연구처럼 했습니다.','딱 한 판만 더',ALL],
+ ['dae','대상','올해의 마지막 상. 누구보다 연구를 열심히 했던 분에게 드립니다. 영광의 수상 대상은 과연?','서로의 박수',ALL]
+];
+
+const $ = i => document.getElementById(i);
+// 진행 상황은 저장하지 않는다: 켤 때마다 인트로, 첫 번째 상부터
+const S = { desc: {}, open: {}, i: 0 };
+let busy = false;
+// 트로피 캐릭터: 눈, 입, 소품만 바꿔 그린다
+const K = '#3b0a24', ln = `fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"`;
+const dots = `<circle cx="98" cy="122" r="7" fill="${K}"/><circle cx="142" cy="122" r="7" fill="${K}"/><circle cx="100" cy="119" r="2.5" fill="#fff"/><circle cx="144" cy="119" r="2.5" fill="#fff"/>`;
+const shut = `<path d="M89 121q9 8 18 0M133 121q9 8 18 0" ${ln}/>`;
+const happy = `<path d="M89 125q9-12 18 0M133 125q9-12 18 0" ${ln}/>`;
+const smile = `<path d="M108 138q12 13 24 0" ${ln}/>`;
+const oh = `<ellipse cx="120" cy="145" rx="8" ry="10" fill="${K}"/>`;
+const flat = `<path d="M112 142h16" ${ln}/>`;
+const P = {
+ bisang: [dots + oh, `<path d="M94 74v-18a26 26 0 0 1 52 0v18z" fill="#ff4b4b"/><path d="M104 70v-13a16 16 0 0 1 12-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="84" y="70" width="72" height="13" rx="5" fill="#fff"/><path d="M76 44 56 34M80 24 66 8M164 44l20-10M160 24l14-16" stroke="#8edcff" stroke-width="7" stroke-linecap="round"/>`],
+ myeong: [shut + flat, `<ellipse cx="120" cy="48" rx="40" ry="10" fill="none" stroke="#8edcff" stroke-width="7"/><path d="M178 58h16l-16 18h16M200 28h12l-12 14h12" fill="none" stroke="#8edcff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>`],
+ dong: [dots + `<path d="M104 143l6-5 6 6 6-6 6 6 6-6" ${ln}/>`, `<path d="M72 80q48-64 96 0z" fill="#8edcff"/><rect x="66" y="72" width="108" height="16" rx="8" fill="#fff"/><circle cx="120" cy="42" r="12" fill="#fff"/><path d="M80 88v20l5-20M156 88v26l6-26" fill="#d8f4ff" stroke="#d8f4ff" stroke-width="5" stroke-linejoin="round"/><g stroke="#d8f4ff" stroke-width="5" stroke-linecap="round"><path d="M34 40v24M24 46l20 12M44 46 24 58M206 30v24M196 36l20 12M216 36l-20 12"/></g>`],
+ bap: [happy + `<path d="M106 136h28q-2 18-14 18t-14-18z" fill="${K}"/>`, `<path d="M84 50q4-26 36-26t36 26z" fill="#fff"/><path d="M78 48h84q-4 34-30 34h-24q-26 0-30-34z" fill="#f2486f"/><path d="M90 58q4 14 14 17" stroke="#ff9db3" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M168 74 206 20M178 78l38-50" stroke="#e79a5b" stroke-width="6" stroke-linecap="round"/>`],
+ hang: [`<path d="M89 120h18M133 120h18" ${ln}/><path d="M91 131q7 5 14 0M135 131q7 5 14 0" fill="none" stroke="#d98a12" stroke-width="4"/>` + smile, `<path d="M74 82q10-60 74-54 32 4 42 32-26-12-34 22z" fill="#8edcff"/><circle cx="190" cy="62" r="11" fill="#fff"/><rect x="68" y="74" width="104" height="15" rx="7" fill="#fff"/><path d="M50 18a22 22 0 1 0 14 36 24 24 0 0 1-14-36z" fill="#fff3b8"/>`],
+ jin: [happy + smile, `<ellipse cx="120" cy="50" rx="36" ry="10" fill="none" stroke="#fff" stroke-width="8"/><path d="M40 62c-22-16-16-32-4-32q6 0 8 8 4-8 10-8c12 0 12 18-14 32zM204 48c-18-14-14-28-3-28q5 0 7 7 3-7 9-7c11 0 11 16-13 28z" fill="#ff7f9d"/>`],
+ chaek: [dots + flat, `<g transform="rotate(-4 120 70)"><rect x="70" y="62" width="100" height="18" rx="4" fill="#f2486f"/><rect x="78" y="46" width="90" height="16" rx="4" fill="#fff"/><rect x="70" y="30" width="92" height="16" rx="4" fill="#8edcff"/><path d="M96 8h34v14q0 8-8 8h-18q-8 0-8-8z" fill="#fff"/><path d="M130 12q14 0 12 9-2 5-12 4" fill="none" stroke="#fff" stroke-width="5"/><path d="M84 54h50M82 38h30" stroke="#3b0a24" stroke-width="3"/></g>`],
+ in: [happy + `<path d="M102 135h36q-2 21-18 21t-18-21z" fill="${K}"/><path d="M106 137h28v5h-28z" fill="#fff"/>`, `<g fill="#ff7f9d"><circle cx="120" cy="26" r="14"/><circle cx="140" cy="41" r="14"/><circle cx="132" cy="64" r="14"/><circle cx="108" cy="64" r="14"/><circle cx="100" cy="41" r="14"/></g><circle cx="120" cy="48" r="12" fill="#fff3b8"/><path d="M42 30q3 14 16 17-13 3-16 17-3-14-16-17 13-3 16-17zM200 24q3 14 16 17-13 3-16 17-3-14-16-17 13-3 16-17z" fill="#fff"/>`],
+ ui: [dots + smile, `<path d="M88 14h64v52H88z" fill="#5a1035"/><path d="M88 50h64v14H88z" fill="#8edcff"/><rect x="66" y="64" width="108" height="14" rx="7" fill="#5a1035"/><path d="M98 14v34" stroke="#a04a78" stroke-width="5" stroke-linecap="round"/><path d="M120 178 92 164v28zM120 178l28-14v28z" fill="#f2486f" stroke="#f2486f" stroke-width="6" stroke-linejoin="round"/><circle cx="120" cy="178" r="8" fill="#cf2c56"/>`],
+ on: [shut + smile, `<path d="M150 42h12q14 0 12 14-3 12-24 11" fill="none" stroke="#fff" stroke-width="8"/><path d="M86 32h68v36q0 12-12 12H98q-12 0-12-12z" fill="#fff"/><path d="M108 46h24M120 46v24" stroke="#f2486f" stroke-width="7" stroke-linecap="round"/><path d="M102 24q-7-8 0-15M138 24q-7-8 0-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M120 22c-14-9-10-18-4-18q3 0 4 4 1-4 4-4c6 0 10 9-4 18z" fill="#ff7f9d"/>`],
+ yeon: [happy + smile, `<circle cx="168" cy="80" r="6" fill="#fff"/><circle cx="156" cy="68" r="8" fill="#fff"/><rect x="54" y="6" width="132" height="54" rx="27" fill="#fff"/><path d="M78 39c-14-9-10-18-4-18q3 0 4 4 1-4 4-4c6 0 10 9-4 18zM99 51c-14-9-10-18-4-18q3 0 4 4 1-4 4-4c6 0 10 9-4 18zM120 37c-14-9-10-18-4-18q3 0 4 4 1-4 4-4c6 0 10 9-4 18zM141 51c-14-9-10-18-4-18q3 0 4 4 1-4 4-4c6 0 10 9-4 18zM162 39c-14-9-10-18-4-18q3 0 4 4 1-4 4-4c6 0 10 9-4 18z" fill="#f2486f"/>`],
+ bo: [happy + smile, `<g transform="rotate(-10 104 48)"><rect x="76" y="20" width="56" height="56" rx="12" fill="#fff"/><g fill="#f2486f"><circle cx="90" cy="34" r="5"/><circle cx="118" cy="34" r="5"/><circle cx="104" cy="48" r="5"/><circle cx="90" cy="62" r="5"/><circle cx="118" cy="62" r="5"/></g></g><path d="M142 78q12-14 10-32h16q-2 18 10 32z" fill="#5bc4f5"/><circle cx="160" cy="36" r="14" fill="#5bc4f5"/>`],
+ dae: [happy + `<path d="M104 136h32q-2 20-16 20t-16-20z" fill="${K}"/><path d="M112 151q8-6 16 0-8 7-16 0z" fill="#ff7f9d"/>`, `<path d="M76 78 68 28l28 22 24-36 24 36 28-22-8 50z" fill="#f2486f"/><circle cx="68" cy="26" r="8" fill="#8edcff"/><circle cx="120" cy="13" r="9" fill="#8edcff"/><circle cx="172" cy="26" r="8" fill="#8edcff"/><rect x="76" y="70" width="88" height="12" rx="5" fill="#fff"/>`]
+};
+// 인트로용: 소품 없는 트로피 (소품이 있으면 상 스포가 됨)
+[happy + smile, dots + smile, shut + smile, dots + oh, happy + flat].forEach((face, i) => P['c' + i] = [face, '']);
+P.love = [happy + smile, `<path d="M120 66c-46-28-34-58-14-58 10 0 14 8 14 13 0-5 4-13 14-13 20 0 32 30-14 58z" fill="#ff7f9d"/>`];
+const draw = id => `<svg viewBox="0 0 240 264" aria-hidden="true">
+<path d="M66 100C20 84 20 156 78 152M174 100c46-16 46 56-12 52" fill="none" stroke="#e39a10" stroke-width="13" stroke-linecap="round"/>
+<path d="M106 186h28v38h-28z" fill="#e39a10"/>
+<path d="M60 80h120c4 66-14 114-60 114S56 146 60 80z" fill="#ffc72e"/>
+<path d="M152 80h28c4 66-14 114-60 114 26-14 36-60 32-114z" fill="#f5ad1b"/>
+<path d="M72 94q0 34 10 56" fill="none" stroke="#fff1b0" stroke-width="7" stroke-linecap="round"/>
+<rect x="54" y="73" width="132" height="15" rx="7" fill="#ffdc6e"/>
+<path d="M84 222h72q8 0 8 10v28H76v-28q0-10 8-10z" fill="#b52450"/><path d="M96 236h48v12H96z" fill="#ffdc6e"/>
+<ellipse cx="84" cy="138" rx="9" ry="6" fill="#ff8a7a"/><ellipse cx="156" cy="138" rx="9" ry="6" fill="#ff8a7a"/>
+${P[id][1]}${P[id][0]}</svg>`;
+
+const list = () => $('list').innerHTML = A.map(([id, n, , , who], i) =>
+  `<button data-i="${i}" aria-current="${i === S.i}">${draw(id)}${n}<small>${S.open[id] ? who : '발표 전'}</small></button>`).join('');
+
+const result = () => {
+  const [id, , , gift, who] = A[S.i];
+  $('res').innerHTML = S.open[id]
+    ? `${who === ALL ? '<div>반전! 다섯 명 전원 수상</div>' : ''}<div class="who pop">${who}</div><div>부상: ${gift} (다친 거 아님)</div>`
+    : S.desc[id]
+    ? `<div>수상자는 과연…</div><button id="go">두구두구, 발표하기</button>`
+    : `<div>이건 무슨 상일까요?</div><button id="what">무슨 상인지 보기</button>`;
+  const last = S.i === A.length - 1;
+  $('prev').disabled = !S.i;
+  $('next').disabled = last && !S.open[id];
+  $('next').textContent = last ? '마지막 화면으로' : '다음 상';
+  $('ds').hidden = !(S.desc[id] || S.open[id]);
+};
+const show = i => {
+  if (busy) return;
+  S.i = (i + A.length) % A.length;
+  const [id, n, d] = A[S.i];
+  $('tro').innerHTML = draw(id);
+  $('no').textContent = `${A.length}개 중 ${S.i + 1}번째 상`;
+  $('nm').textContent = n; $('ds').textContent = d;
+  result(); list();
+};
+const confetti = (to = 'stage') => {
+  const c = ['#ffc72e', '#8edcff', '#ff7f9d', '#fff'];
+  for (let k = 0; k < 60; k++) {
+    const b = document.createElement('i');
+    b.className = 'bit';
+    b.style.cssText = `left:${Math.random() * 100}%;background:${c[k % 4]};animation-delay:${Math.random() * .7}s`;
+    $(to).append(b);
+    setTimeout(() => b.remove(), 3500);
+  }
+};
+$('res').onclick = e => {
+  if (e.target.id === 'what') { S.desc[A[S.i][0]] = 1; result(); $('go').focus({ preventScroll: true }); return; }
+  if (e.target.id !== 'go' || busy) return;
+  busy = true; e.target.disabled = true; e.target.textContent = '두구두구두구…';
+  $('tro').classList.add('drum');
+  setTimeout(() => {
+    busy = false; $('tro').classList.remove('drum');
+    const id = A[S.i][0];
+    S.open[id] = 1; result(); list();
+    confetti();
+  }, 1500);
+};
+const prev = () => { if (S.i) show(S.i - 1); };
+const next = () => {
+  if (busy) return;
+  if (S.i < A.length - 1) show(S.i + 1);
+  else if (S.open[A[S.i][0]]) ending();
+};
+$('prev').onclick = prev;
+$('next').onclick = next;
+$('list').onclick = e => {
+  const b = e.target.closest('button');
+  if (b && !busy) { show(+b.dataset.i); $('stage').scrollIntoView(); }
+};
+addEventListener('keydown', e => {
+  if (!$('intro').hidden || !$('end').hidden) return;
+  if (e.key === 'ArrowLeft') prev();
+  if (e.key === 'ArrowRight') next();
+});
+
+$('again').onclick = () => { if (!busy) intro(); };
+const rest = document.querySelectorAll('#stage,section');
+const intro = () => {
+  S.desc = {}; S.open = {}; show(0);
+  $('end').hidden = true;
+  $('intro').hidden = false; $('intro').classList.remove('open');
+  rest.forEach(x => x.inert = true);
+  document.documentElement.style.overflow = 'hidden';
+  scrollTo(0, 0);
+  $('start').disabled = false; $('start').focus({ preventScroll: true });
+};
+// 마지막 화면: 커튼이 닫히면서 인사말이 나온다
+const ending = () => {
+  busy = true;
+  const e = $('end');
+  e.classList.add('open'); e.hidden = false;
+  rest.forEach(x => x.inert = true);
+  document.documentElement.style.overflow = 'hidden';
+  e.offsetWidth; // 열린 상태를 먼저 그려야 닫히는 움직임이 보인다
+  e.classList.remove('open');
+  setTimeout(() => { busy = false; confetti('end'); $('re').focus({ preventScroll: true }); }, 1500);
+};
+$('re').onclick = () => { if (!busy) intro(); };
+$('bye').innerHTML = ALL.split(', ').map(n => `<div>${draw('love')}${n}</div>`).join('');
+$('cast').innerHTML = ALL.split(', ').map((n, i) => `<div>${draw('c' + i)}${n}</div>`).join('');
+document.querySelectorAll('.cast svg').forEach((x, i) => x.style.animationDelay = i * -.27 + 's');
+$('start').onclick = () => {
+  $('start').disabled = true; $('intro').classList.add('open'); confetti();
+  setTimeout(() => {
+    $('intro').hidden = true;
+    rest.forEach(x => x.inert = false);
+    document.documentElement.style.overflow = '';
+  }, 1500);
+};
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+addEventListener('pageshow', e => { if (e.persisted) { busy = false; intro(); } });
+intro();
+}
+</script>
+</body>
+</html>
